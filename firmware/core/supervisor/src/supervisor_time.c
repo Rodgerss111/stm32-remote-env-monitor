@@ -1,8 +1,8 @@
-__attribute__((section(".sram2_data"))) static uint32_t sram2_magic;
-__attribute__((section(".sram2_data"))) static uint32_t sram2_magic_inv;
-__attribute__((section(".sram2_data"))) static uint32_t telemetry_epoch_seconds;
-__attribute__((section(".sram2_data"))) static uint32_t telemetry_epoch_seconds_inv;
-
+/* Use .noinit to ensure startup code (bss-zeroing) skips these variables */
+__attribute__((section(".noinit"))) static uint32_t sram2_magic;
+__attribute__((section(".noinit"))) static uint32_t sram2_magic_inv;
+__attribute__((section(".noinit"))) static uint32_t telemetry_epoch_seconds;
+__attribute__((section(".noinit"))) static uint32_t telemetry_epoch_seconds_inv;
 void Supervisor_InitTime(void) {
     if (!(RTC->ISR & RTC_ISR_INITS)) return;
 
